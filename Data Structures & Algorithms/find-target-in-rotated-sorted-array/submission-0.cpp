@@ -2,18 +2,22 @@ class Solution {
 public:
     int search(vector<int>& nums, int target) {
         
+
+
         int left = 0;
         int right = nums.size()-1;
 
+
         while(left <= right) {
+
             int mid = (right + left) / 2;
 
             if(nums[mid] == target) {
                 return mid;
             }
 
-            // left sorted
-            if(nums[left] <= nums[mid]) {
+            // check which part of arr we are in
+            if(nums[left] <= nums[mid]){ 
 
                 if(target > nums[mid] || target < nums[left]) {
                     left = mid+1;
@@ -21,8 +25,7 @@ public:
                     right = mid-1;
                 }
 
-            } else { //right sorted
-                
+            } else {
                 if(target < nums[mid] || target > nums[right]) {
                     right = mid-1;
                 } else {
@@ -30,7 +33,7 @@ public:
                 }
             }
         }
-        return -1;
 
+        return -1;
     }
 };
