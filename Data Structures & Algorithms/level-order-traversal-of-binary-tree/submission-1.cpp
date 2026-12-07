@@ -13,10 +13,6 @@
 class Solution {
 public:
     vector<vector<int>> levelOrder(TreeNode* root) {
-
-        if(root == nullptr) {
-            return {};
-        }
         
         queue<TreeNode*> _queue;
         _queue.push(root);
@@ -26,29 +22,28 @@ public:
         while(!_queue.empty()) {
 
             int queueSize = _queue.size();
+
             vector<int> level;
 
             for(int i = 0; i < queueSize; i++) {
-                TreeNode* node = _queue.front();
+
+                auto node = _queue.front();
                 _queue.pop();
 
+                if(!node) {
+                    continue;
+                }
+
                 level.push_back(node->val);
-
-                if(node->left != nullptr) {
-                    _queue.push(node->left);
-                }
-
-                if(node->right != nullptr) {
-                    _queue.push(node->right);
-                }
+                _queue.push(node->left);
+                _queue.push(node->right);
             }
 
-            res.push_back(level);
+            if(!level.empty()) {
+                res.push_back(level);
+            }
         }
 
         return res;
-
-
-
     }
 };
